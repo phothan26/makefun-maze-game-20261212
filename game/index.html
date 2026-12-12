@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>TIDELINE — The Drowned Hedge</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07161c; }
+  body { display: grid; place-items: center; }
+  #game {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    display: block;
+    touch-action: none;
+    cursor: pointer;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" aria-label="TIDELINE, a maze game: cross three living groves whose routes the tide rewrites, ring the echo bell to feel the way, and light each tide-beacon before full dark. Move with WASD or arrow keys, Space for the echo ping, E to light the beacon."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
